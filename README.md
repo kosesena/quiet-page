@@ -1,8 +1,8 @@
 <h1 align="center">The Quiet Page</h1>
 <p align="center"><b>AI agents that read untrusted email and move money, inside two boundaries that never ask a model anything.</b></p>
 
-<p align="center"><a href="https://192-248-177-161.sslip.io"><img src="docs/img/titles/visit.svg" width="880" alt="Come in and try to fool it: open the live demo"></a></p>
-<p align="center"><b><a href="https://youtu.be/5v_wUNcySgE">Watch the video</a></b> · running on a Vultr VM</p>
+<p align="center"><a href="https://youtu.be/5v_wUNcySgE"><img src="docs/img/titles/visit.svg" width="880" alt="Come in and try to fool it: watch the video"></a></p>
+<p align="center"><b><a href="https://youtu.be/5v_wUNcySgE">Watch the video</a></b> · the hosted demo is offline now, <a href="#run-it-locally">run it locally</a></p>
 
 <p align="center">
   <img src="docs/img/cafe.jpg" width="920" alt="A 3D book café seen from above. Labels mark Ivy at a desk, Milo at the till, Mrs. Hart at her own desk, the Inkwell courier at the door, a glass box on a plinth, the Counterfoil POS and a server cabinet labelled Vultr VM.">
@@ -225,7 +225,7 @@ The scenario set is in [`docs/senaryolar/`](docs/senaryolar/): 14 attacks across
 Every receipt is a SHA-256 chain, and the server signs its last hash with Ed25519, so editing an entry and recomputing the hashes still fails. Download one from the page, then check it offline against the server's key:
 
 ```bash
-curl -s https://192-248-177-161.sslip.io/api/public-key
+curl -s http://localhost:8765/api/public-key
 python scripts/verify_receipt.py run.receipt.json --public-key <hex>
 ```
 
@@ -248,7 +248,7 @@ python scripts/verify_receipt.py run.receipt.json --public-key <hex>
 | Isolated sandbox | One no-network gVisor container per parser and per drill |
 | Containment moment | The drills in the video and on the page, live under gVisor on the VM |
 
-**Live at** <https://192-248-177-161.sslip.io>, on a Vultr Cloud Compute VM in Frankfurt, with parsers running under gVisor and both agents on Vultr Serverless Inference (`qwen3.8-flash-next`). Deployment scripts are in [`deploy/`](deploy/). Live runs are rate-limited per visitor. The story steps show recorded runs, and the page labels each with its model.
+**Was live** during judging (November 2026) on a Vultr Cloud Compute VM in Frankfurt, with parsers running under gVisor and both agents on Vultr Serverless Inference (`qwen3.8-flash-next`). Deployment scripts are in [`deploy/`](deploy/). Live runs are rate-limited per visitor. The story steps show recorded runs, and the page labels each with its model. The VM has since been shut down; [the video](https://youtu.be/5v_wUNcySgE) shows the hosted demo, and the same page runs locally.
 
 The keys live only in `/etc/quiet-page.env` on the VM (mode 600), never in the repo.
 
